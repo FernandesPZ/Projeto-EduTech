@@ -7,7 +7,7 @@ const API_URL = "http://localhost:3000";
 // use link do Render para  produção / quando públicar o site
 
 if(formCadastro){
-    formCadastro.addEventListener("submit", function(evento){
+    formCadastro.addEventListener("submit", async function(evento){
         evento.preventDefault() // evita que o form atualize a pagina  
 
         const nome = document.getElementById("nomeCadastro").value;
@@ -59,8 +59,8 @@ const formLogin = document.getElementById("formLogin")
 
 if(formLogin){
     // Escuta o envio do form
-    formLogin.addEventListener("submit", function(event){
-        event.preventDefault(): // Cancela o recarregamento
+    formLogin.addEventListener("submit", async function(event){
+        event.preventDefault(); // Cancela o recarregamento
 
         // Lë o que o usuario digitou
         const email = document.getElementById("emailLogin").value;
@@ -74,4 +74,30 @@ if(formLogin){
             return
         }
     })
+
+
+try{
+    // Envia os dados para o servidor via POST
+    const resposta = await fetch(`${API_URL}/login`,{
+        method: "POST",
+        headers: {"Content-type":"application/json"},
+        credentials: "include", // Necessario para os cookies da sessão fincionar
+        body: JSON.stringify({email,senha})
+    });
+    //Lê a resposta do servidor como objeto JS
+    const dados = await resposta.json();
+
+    // Exibe a mensagem de sucesso ou erro retornada pela API
+    mensagem.textContent = dados.mensagem || dados.erro
+
+    // Login OK -> redireciona para a pagina de cursos
+    if(resposta.ok){
+        window.location.href("../PAGES/cursos")
+    }
+
+} catch(erro){
+    console.log(erro); //aparece no terminal para o dev
+    mensagem.textContent="Erro ao conectar ao servidor!"
+    //aparece no paragrafo para o ususario
+}
 }
