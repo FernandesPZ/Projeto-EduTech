@@ -1,4 +1,4 @@
-const mysql = require("mysql12/promisse");
+const mysql = require("mysql2/promisse");
 require("dotenv").config();
 
 const db = mysql.createPoll({
@@ -12,3 +12,5 @@ const db = mysql.createPoll({
     connectionLimit:10
 
 });
+
+module.exports = db;
